@@ -1,0 +1,34 @@
+{
+  "name": "emergency-assistance-funding",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Headless MCP server (stdio) for Community Bridge emergency assistance requests, approvals, simulated payments and funding summaries.",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.12 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx src/db/migrate.ts",
+    "db:reset": "node --env-file-if-exists=.env --import tsx scripts/reset.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "vitest run --project e2e",
+    "demo": "npm run --silent build && node --env-file-if-exists=.env --import tsx scripts/demo.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "pg": "8.23.1",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

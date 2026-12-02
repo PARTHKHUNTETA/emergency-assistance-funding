@@ -1,0 +1,23 @@
+# Local PostgreSQL for development, the demo and tests (research.md R-04).
+# Synthetic data only; credentials are local-development placeholders.
+services:
+  db:
+    # postgres 17.12 (alpine), pinned by tag and index digest (resolved from Docker Hub on 2026-12-02).
+    image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_USER: eaf
+      POSTGRES_PASSWORD: eaf
+      POSTGRES_DB: eaf
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - eaf-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eaf -d eaf"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  eaf-pgdata:
